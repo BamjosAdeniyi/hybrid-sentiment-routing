@@ -1,0 +1,94 @@
+random_seed: 42
+
+datasets:
+  imdb:
+    repository_id: stanfordnlp/imdb
+    config_name: plain_text
+    text_column: text
+    label_column: label
+    inventory_splits:
+      - train
+      - test
+  amazon_polarity:
+    repository_id: fancyzhx/amazon_polarity
+    config_name: null
+    text_column: content
+    label_column: label
+    inventory_splits:
+      - train
+      - test
+  sentiment140:
+    repository_id: stanfordnlp/sentiment140
+    config_name: null
+    text_column: text
+    label_column: sentiment
+    inventory_splits:
+      - train
+      - test
+  financial_phrasebank:
+    repository_id: takala/financial_phrasebank
+    # Acquisition assumption: retain the highest-agreement source subset.
+    config_name: sentences_allagree
+    text_column: sentence
+    label_column: label
+    inventory_splits:
+      - train
+  tweet_eval:
+    repository_id: cardiffnlp/tweet_eval
+    config_name: sentiment
+    text_column: text
+    label_column: label
+    inventory_splits:
+      - train
+      - validation
+      - test
+  amazon_reviews_multi:
+    repository_id: defunct-datasets/amazon_reviews_multi
+    config_name: en
+    text_column: review_body
+    label_column: stars
+    inventory_splits:
+      - train
+      - validation
+      - test
+
+future_dataset_configuration:
+  additional_datasets: []
+  split_overrides: {}
+
+models:
+  classical:
+    logistic_regression:
+      display_name: Logistic Regression
+      estimator: sklearn.linear_model.LogisticRegression
+      enabled: true
+    linear_svm:
+      display_name: Linear SVM
+      estimator: sklearn.svm.LinearSVC
+      enabled: true
+    xgboost:
+      display_name: XGBoost
+      estimator: xgboost.XGBClassifier
+      enabled: true
+  transformers:
+    deberta_v3_large:
+      display_name: DeBERTa-v3-large
+      pretrained_model_name: microsoft/deberta-v3-large
+      role: primary_expert
+      enabled: true
+    distilbert:
+      display_name: DistilBERT
+      pretrained_model_name: distilbert-base-uncased
+      role: efficiency_baseline
+      enabled: true
+
+future_model_configuration:
+  additional_classical_models: {}
+  additional_transformer_models: {}
+
+future_experiment_configuration:
+  training: {}
+  calibration: {}
+  routing: {}
+  evaluation: {}
+  statistical_testing: {}
