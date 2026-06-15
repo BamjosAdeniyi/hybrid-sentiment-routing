@@ -1,0 +1,16 @@
+datasets
+transformers
+torch
+scikit-learn
+xgboost
+pandas
+numpy
+scipy
+matplotlib
+seaborn
+evaluate
+optuna
+statsmodels
+tqdm
+pyarrow
+jupyter
